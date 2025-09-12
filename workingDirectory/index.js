@@ -101,6 +101,8 @@ topMenuEl.addEventListener("click", function (evt) {
   } else {
     subMenuEl.style.top = "0%";
   }
+  //last step added.
+  mainEl.innerHTML = `<h1>${clickElement.textContent}</h1>`;
 });
 
 // Part 5: Adding Submenu Interaction
@@ -119,4 +121,10 @@ subMenuEl.addEventListener("click", function (event) {
 
   const h1 = document.createElement("h1");
   mainEl.innerHTML = `<h1>${clickChild.textContent}</h1>`;
+
+  if (clickChild.textContent === "about") {
+    mainEl.innerHTML ="<h1>About</h1>";
+  } else {
+    mainEl.innerHTML = `<h1>${clickChild.textContent}</h1>`;
+  }
 });
