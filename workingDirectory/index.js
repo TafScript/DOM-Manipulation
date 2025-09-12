@@ -25,3 +25,24 @@ menuLinks.forEach(link => {
     anchor.setAttribute("href", link.href);
     anchor.textContent = link.text;
 })
+// part 3
+const subMenuEl = document.getElementById("sub-menu");
+subMenuEl.style.height = "100%";
+subMenuEl.style.backgroundColor = "var(--sub-menu-bg)";
+subMenuEl.classList.add("flex-around");
+subMenuEl.style.position = "absolute";
+subMenuEl.style.top = "0";
+// part 4
+
+topMenuEl.addEventListener("click", function (evt) {
+  const clickElement = evt.target;
+  clickElement.preventDefault();
+  
+  if (clickElement.target.tagName != "A") return;
+  topMenuLinks.forEach((link) => link.classList.remove("active"));
+  clickElement.classList.toggle("active");
+
+  console.log(evt.target.textContent);
+  
+  
+})
